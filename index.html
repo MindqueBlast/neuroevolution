@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 10Q16 -3 30 10M2 18Q16 5 30 18M2 26Q16 13 30 26' fill='none' stroke='%2334c7b0' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <title>Neuroevolution Simulator | Evolution Lab</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-brand">
+        <svg viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+          <path d="M3 16Q17 -4 35 13 M3 24Q17 4 35 21 M9 27Q20 15 32 29" /></svg
+        >Neuroevolution
+      </div>
+      <button
+        class="nav-menu-toggle"
+        id="nav-menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-links" role="menubar">
+        <button class="nav-link" data-page="simulation" role="menuitem" aria-label="Go to Simulation page">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          Simulation
+        </button>
+        <button
+          class="nav-link"
+          data-page="brain-library"
+          role="menuitem"
+          aria-label="Go to Brain Library page"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54"
+            />
+            <path
+              d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54"
+            />
+          </svg>
+          Brain Library
+        </button>
+        <button class="nav-link" data-page="learn" role="menuitem" aria-label="Go to Learn page">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          Learn
+        </button>
+        <button class="nav-link" data-page="settings" role="menuitem" aria-label="Go to Settings page">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.47a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.39a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+            />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          Settings
+        </button>
+      </div>
+    </nav>
+
+    <main id="page-simulation" class="page active">
+      <header class="lab-head">
+        <div>
+          <h1>Evolution lab</h1>
+          <p>Watch a population of fish evolve to evade a shark.</p>
+        </div>
+        <div class="actions">
+          <button id="csv" title="Download generation data">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg>Export CSV
+          </button>
+          <button id="btn-restart">
+            <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" /></svg>Restart
+          </button>
+          <button id="btn-pause">❚❚ &nbsp; Pause</button>
+        </div>
+      </header>
+      <div class="lab-grid">
+        <section class="tank panel">
+          <div class="barline">
+            <h2>
+              <svg viewBox="0 0 24 24">
+                <path d="M2 6q3 -3 6 0t6 0t7 0M2 12q3 -3 6 0t6 0t7 0M2 18q3 -3 6 0t6 0t7 0" /></svg
+              >Simulation
+            </h2>
+            <span id="live">Live</span><span class="spacer"></span><span id="stat-fps"></span
+            ><button id="expand" aria-label="Toggle fullscreen">
+              <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg>
+            </button>
+          </div>
+          <div class="water">
+            <canvas id="simCanvas" aria-label="Select a fish to inspect its neural network"></canvas>
+          </div>
+          <div class="legend">
+            <i></i>Fish<i></i>Best fish<i></i>Shark<span class="spacer"></span
+            ><label><input type="checkbox" id="trails" checked /> Trails</label>
+          </div>
+          <div class="playback">
+            <div>
+              Speed
+              <div id="btn-speed">
+                <button data-speed="1" class="chosen">1×</button><button data-speed="2">2×</button
+                ><button data-speed="4">4×</button>
+              </div>
+            </div>
+            <div>
+              Senses <button id="btn-minus" aria-label="Decrease senses">−</button><span id="sense"></span
+              ><button id="btn-plus" aria-label="Increase senses">+</button>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <section class="panel stats">
+            <h2>
+              <svg viewBox="0 0 24 24"><path d="M3 20V10m6 10V4m6 16v-7m6 7V7" /></svg>Run statistics
+            </h2>
+            <div class="numbers">
+              <div>Generation<strong id="gen"></strong></div>
+              <div>Survivors<strong id="alive"></strong></div>
+              <div>Best fitness<strong id="record"></strong></div>
+              <div>Mutation rate<strong id="rate"></strong></div>
+            </div>
+          </section>
+          <section class="panel" id="fitness">
+            <div class="barline">
+              <h2>
+                <svg viewBox="0 0 24 24"><path d="M2 18l7-8 5 4 8-10" /></svg>Fitness history
+              </h2>
+              <select id="series" aria-label="Chart mode">
+                <option>Live</option>
+                <option>Generations</option>
+              </select>
+            </div>
+            <canvas id="plot" width="640" height="216" aria-label="Peak and mean fitness"></canvas>
+            <div class="keys">
+              <i></i>Best<i></i>Average<span class="spacer"></span><span id="axis"></span>
+            </div>
+          </section>
+          <section class="panel" id="mind">
+            <div class="barline">
+              <h2>
+                <svg viewBox="0 0 24 24">
+                  <path d="m5 6 14 6-14 6M5 6v12" />
+                  <circle cx="5" cy="6" r="3" />
+                  <circle cx="5" cy="18" r="3" />
+                  <circle cx="19" cy="12" r="3" /></svg
+                >Neural network
+              </h2>
+              <span id="focus"></span>
+            </div>
+            <canvas id="network" width="640" height="264" aria-label="Live neural activations"></canvas>
+            <div class="layers"><span>9 inputs</span><span>8 hidden</span><span>2 outputs</span></div>
+            <button id="save">Save brain</button>
+          </section>
+        </aside>
+      </div>
+      <footer>
+        <span>Click a fish to inspect its brain.</span
+        ><label><input type="checkbox" id="auto-save-record" /> Save record brains automatically</label>
+      </footer>
+    </main>
+
+    <!-- HELP OVERLAY (moved outside simulation for proper z-index) -->
+    <div id="help-overlay" class="hidden help-overlay">
+      <div class="overlay-content">
+        <h2>Keyboard Shortcuts</h2>
+        <div class="help-shortcut-list">
+          <div class="help-shortcut-item"><kbd>Space</kbd> - Pause/Resume</div>
+          <div class="help-shortcut-item"><kbd>1/2/3</kbd> - Speed (1x/2x/4x)</div>
+          <div class="help-shortcut-item"><kbd>+/-</kbd> - Adjust sensory level</div>
+          <div class="help-shortcut-item"><kbd>H</kbd> - Toggle help</div>
+          <div class="help-shortcut-item"><kbd>S</kbd> - Toggle statistics</div>
+          <div class="help-shortcut-item"><kbd>G</kbd> - Toggle graphs</div>
+        </div>
+        <button id="btn-close-help">Close</button>
+      </div>
+    </div>
+
+    <!-- BRAIN LIBRARY PAGE -->
+    <main id="page-brain-library" class="page" role="main" aria-label="Brain Library page">
+      <header class="brain-library-nav">
+        <h1>Brain Library</h1>
+        <div class="nav-actions">
+          <button id="btn-save-current" class="nav-button">Save Current Brain</button>
+          <button id="btn-save-champion" class="nav-button">Save Champion</button>
+        </div>
+      </header>
+      <div
+        id="brain-library-container"
+        class="brain-library-content"
+        role="region"
+        aria-label="Saved brains list"
+      ></div>
+    </main>
+
+    <!-- LEARN PAGE -->
+    <main id="page-learn" class="page" role="main" aria-label="Learn page">
+      <div class="learn-grid">
+        <aside class="learn-sidebar">
+          <nav class="learn-nav" role="navigation" aria-label="Learn topics">
+            <a class="learn-nav-item active" data-section="neural-networks" role="button" aria-current="true"
+              >Neural Networks</a
+            >
+            <a class="learn-nav-item" data-section="genetic-algorithms" role="button">Genetic Algorithms</a>
+            <a class="learn-nav-item" data-section="neuroevolution" role="button">Neuroevolution</a>
+            <a class="learn-nav-item" data-section="simulation-architecture" role="button"
+              >Simulation Architecture</a
+            >
+            <a class="learn-nav-item" data-section="brain-system" role="button">Brain System</a>
+            <a class="learn-nav-item" data-section="software-engineering" role="button"
+              >Software Engineering</a
+            >
+          </nav>
+        </aside>
+        <div class="learn-content" role="region" aria-live="polite">
+          <div id="section-neural-networks">
+            <h2>Neural Networks</h2>
+            <p>
+              A neural network is a computational model inspired by the biological neural networks in animal
+              brains. It consists of layers of interconnected nodes (neurons) that process information using
+              connectionist approaches to computation.
+            </p>
+
+            <h3>Architecture</h3>
+            <p>Our simulation uses a simple feedforward neural network with three layers:</p>
+            <ul>
+              <li>
+                <strong>Input Layer:</strong> Receives sensory data from the environment (distance to shark,
+                direction, velocity, wall proximity)
+              </li>
+              <li>
+                <strong>Hidden Layer:</strong> Processes inputs through weighted connections using the tanh
+                activation function
+              </li>
+              <li>
+                <strong>Output Layer:</strong> Produces steering decisions (X and Y forces) to control the
+                fish
+              </li>
+            </ul>
+
+            <h3>Feedforward Computation</h3>
+            <p>
+              Feedforward computation is the process of passing input data through the network to produce
+              output. Here's how it works step by step:
+            </p>
+            <ol>
+              <li>
+                <strong>Input Processing:</strong> Each input neuron receives a value from the environment
+                (e.g., distance to shark)
+              </li>
+              <li>
+                <strong>Weighted Sum:</strong> For each hidden neuron, compute the sum of (input × weight) for
+                all connections
+              </li>
+              <li>
+                <strong>Bias Addition:</strong> Add a bias term (always 1) with its own weight to shift the
+                activation threshold
+              </li>
+              <li>
+                <strong>Activation Function:</strong> Apply tanh to the weighted sum:
+                <code>tanh(sum) = (e^sum - e^-sum) / (e^sum + e^-sum)</code>
+              </li>
+              <li>
+                <strong>Hidden to Output:</strong> Repeat the weighted sum and activation process for output
+                neurons
+              </li>
+              <li>
+                <strong>Final Output:</strong> Output neurons produce steering forces that guide the fish's
+                movement
+              </li>
+            </ol>
+            <p>
+              The tanh activation function outputs values between -1 and 1, making it ideal for steering
+              forces where negative values indicate opposite direction.
+            </p>
+
+            <h3>Weights and Biases</h3>
+            <p>
+              Weights are the learnable parameters of the network. Each connection between neurons has a
+              weight that determines the strength and direction of influence:
+            </p>
+            <ul>
+              <li><strong>Positive weights:</strong> Excitatory connections (increase activation)</li>
+              <li><strong>Negative weights:</strong> Inhibitory connections (decrease activation)</li>
+              <li><strong>Large absolute values:</strong> Strong influence</li>
+              <li><strong>Small absolute values:</strong> Weak influence</li>
+            </ul>
+            <p>
+              Biases are additional parameters that allow each neuron to shift its activation threshold
+              independently of inputs. They act like a "baseline" activation level.
+            </p>
+
+            <h3>Network Capacity</h3>
+            <p>Our network has 9 input neurons, 8 hidden neurons, and 2 output neurons, resulting in:</p>
+            <ul>
+              <li><strong>Input→Hidden connections:</strong> 9 × 8 = 72 weights (including bias)</li>
+              <li><strong>Hidden→Output connections:</strong> 9 × 2 = 18 weights (including bias)</li>
+              <li><strong>Total parameters:</strong> 90 learnable weights</li>
+            </ul>
+            <p>
+              This relatively small network is sufficient for the task but demonstrates the scaling challenges
+              in larger networks.
+            </p>
+          </div>
+
+          <div id="section-genetic-algorithms" class="hidden">
+            <h2>Genetic Algorithms</h2>
+            <p>
+              Genetic algorithms are optimization algorithms inspired by natural selection. They work by
+              maintaining a population of candidate solutions and evolving them over generations through
+              selection, reproduction, and mutation.
+            </p>
+
+            <h3>Fitness Function</h3>
+            <p>
+              The fitness function determines how well each individual solves the problem. In our simulation:
+            </p>
+            <ul>
+              <li><strong>Primary metric:</strong> Survival time (how long the fish avoids being eatens)</li>
+              <li>
+                <strong>Secondary metric:</strong> Position bonus (extra points for staying in safe zones)
+              </li>
+              <li>
+                <strong>Fitness calculation:</strong> <code>fitness = score²</code> (squared to emphasize
+                differences)
+              </li>
+            </ul>
+            <p>
+              Squaring the score creates stronger selection pressure - fish that survive twice as long have
+              four times the fitness, making them much more likely to be selected as parents.
+            </p>
+
+            <h3>Selection Methods</h3>
+            <p>We use fitness-proportionate selection (also called roulette wheel selection):</p>
+            <ol>
+              <li><strong>Calculate total fitness:</strong> Sum all fitness values in the population</li>
+              <li>
+                <strong>Normalize fitness:</strong> Each individual's probability = fitness / total fitness
+              </li>
+              <li><strong>Spin the wheel:</strong> Generate random number [0, total fitness]</li>
+              <li>
+                <strong>Select parent:</strong> Walk through population accumulating fitness until exceeding
+                random number
+              </li>
+            </ol>
+            <p>
+              This ensures better-performing fish are more likely to reproduce while maintaining some
+              randomness for genetic diversity.
+            </p>
+
+            <h3>Mutation</h3>
+            <p>Mutation introduces genetic diversity by randomly modifying genes. In our network:</p>
+            <ul>
+              <li><strong>Mutation rate:</strong> 12% per weight by default</li>
+              <li><strong>Mutation amount:</strong> Add random value in range [-0.2, 0.2]</li>
+              <li><strong>Purpose:</strong> Explore new behaviors while preserving successful patterns</li>
+            </ul>
+            <p>
+              The mutation rate is carefully balanced - too high and successful behaviors are lost, too low
+              and the population stagnates.
+            </p>
+
+            <h3>Elitism</h3>
+            <p>
+              Our simulation implicitly uses elitism through the selection process. The best fish have the
+              highest probability of being selected multiple times, ensuring their genetic material persists
+              in the next generation.
+            </p>
+
+            <h3>Generational Replacement</h3>
+            <p>Each generation completely replaces the previous one:</p>
+            <ol>
+              <li><strong>Evaluate:</strong> Run simulation until all fish die or time limit reached</li>
+              <li><strong>Select:</strong> Choose parents based on fitness</li>
+              <li><strong>Reproduce:</strong> Create offspring with inherited and mutated brains</li>
+              <li><strong>Replace:</strong> New population becomes the current generation</li>
+            </ol>
+          </div>
+
+          <div id="section-neuroevolution" class="hidden">
+            <h2>Neuroevolution</h2>
+            <p>
+              Neuroevolution combines neural networks with genetic algorithms. Instead of using
+              backpropagation to train networks, we evolve them through natural selection. This approach is
+              particularly useful when:
+            </p>
+            <ul>
+              <li>No labeled training data is available</li>
+              <li>The fitness landscape is complex or non-differentiable</li>
+              <li>The task requires exploration and discovery</li>
+              <li>Traditional gradient-based methods get stuck in local optima</li>
+            </ul>
+
+            <h3>Why Neuroevolution?</h3>
+            <p>Traditional neural network training (backpropagation) requires:</p>
+            <ul>
+              <li>Labeled input-output pairs</li>
+              <li>A clear, differentiable error signal</li>
+              <li>Knowledge of the "correct" behavior</li>
+            </ul>
+            <p>
+              In our simulation, there's no "correct" behavior - survival is the only metric. Neuroevolution
+              allows networks to discover solutions through trial and error, making it ideal for open-ended
+              problems.
+            </p>
+
+            <h3>Evolution Over Generations</h3>
+            <p>The evolutionary process unfolds over multiple generations:</p>
+            <ol>
+              <li><strong>Generation 1:</strong> Random brains, fish move randomly, most die quickly</li>
+              <li><strong>Generation 5-10:</strong> Fish learn to move away from the shark when close</li>
+              <li>
+                <strong>Generation 20-30:</strong> Fish develop avoidance strategies, some learn to use walls
+              </li>
+              <li>
+                <strong>Generation 50+:</strong> Sophisticated behaviors emerge - circling, corner-hiding,
+                coordinated evasion
+              </li>
+            </ol>
+
+            <h3>Emergent Behavior</h3>
+            <p>
+              Over generations, fish develop sophisticated behaviors that emerge naturally from the
+              evolutionary process without being explicitly programmed:
+            </p>
+            <ul>
+              <li><strong>Circling:</strong> Fish learn to orbit the shark at a safe distance</li>
+              <li><strong>Corner-hiding:</strong> Fish discover that corners provide temporary safety</li>
+              <li><strong>Zigzag evasion:</strong> Unpredictable movement patterns that confuse the shark</li>
+              <li><strong>Wall-following:</strong> Using walls as barriers against the shark</li>
+            </ul>
+            <p>
+              These behaviors are not programmed - they emerge from the interaction of neural network weights,
+              fitness selection, and mutation.
+            </p>
+
+            <h3>Brain Inheritance</h3>
+            <p>Children inherit their parent's brain structure with modifications:</p>
+            <ol>
+              <li><strong>Copy weights:</strong> Child receives exact copy of parent's weights</li>
+              <li>
+                <strong>Apply mutation:</strong> Each weight has a chance to change, set by the mutation rate
+              </li>
+              <li>
+                <strong>Preserve structure:</strong> Network architecture (layers, neurons) remains unchanged
+              </li>
+            </ol>
+            <p>
+              This inheritance mechanism allows successful behaviors to be preserved while enabling gradual
+              improvement through mutation.
+            </p>
+
+            <h3>Convergence and Diversity</h3>
+            <p>A key challenge in neuroevolution is balancing convergence and diversity:</p>
+            <ul>
+              <li><strong>Convergence:</strong> Population settles on similar solutions</li>
+              <li><strong>Diversity:</strong> Population maintains varied solutions</li>
+              <li>
+                <strong>Balance:</strong> Too much convergence = stagnation, too much diversity = slow
+                progress
+              </li>
+            </ul>
+            <p>
+              Compare average fitness across runs with different mutation rates. Each run starts with random
+              weights, so repeat the experiment before drawing conclusions.
+            </p>
+          </div>
+
+          <div id="section-simulation-architecture" class="hidden">
+            <h2>Simulation Architecture</h2>
+            <p>
+              The simulation is built using a modular architecture with clear separation of concerns. Each
+              component has a specific responsibility, making the codebase maintainable and extensible.
+            </p>
+
+            <h3>Simulation Loop</h3>
+            <p>The main simulation loop runs at 60 FPS using requestAnimationFrame:</p>
+            <ol>
+              <li><strong>Clear canvas:</strong> Remove previous frame's rendering</li>
+              <li><strong>Update physics:</strong> Apply forces, update positions, check collisions</li>
+              <li><strong>Update neural networks:</strong> Process sensory input, compute outputs</li>
+              <li><strong>Render entities:</strong> Draw fish, shark, particles, and visualizations</li>
+              <li><strong>Update UI:</strong> Refresh statistics displays and overlays</li>
+              <li><strong>Request next frame:</strong> Schedule next update</li>
+            </ol>
+            <p>
+              The loop uses delta time for consistent physics regardless of frame rate, and supports speed
+              multipliers (1x, 2x, 4x) for faster evolution.
+            </p>
+
+            <h3>Rendering Pipeline</h3>
+            <p>Rendering follows a layered approach for optimal visual clarity:</p>
+            <ol>
+              <li><strong>Background:</strong> Clear canvas with background color</li>
+              <li><strong>Particles:</strong> Draw particle effects (fish being eaten)</li>
+              <li><strong>Entities:</strong> Draw all fish (dead fish are skipped)</li>
+              <li><strong>Shark:</strong> Draw predator on top of fish</li>
+              <li><strong>Visualizations:</strong> Draw sensing lines, velocity vectors for selected fish</li>
+              <li><strong>Brain visualization:</strong> Draw neural network with live activations</li>
+              <li><strong>Graphs:</strong> Draw fitness and population statistics (if enabled)</li>
+              <li><strong>UI overlays:</strong> Draw statistics, tooltips, and interface elements</li>
+            </ol>
+
+            <h3>Canvas Architecture</h3>
+            <p>The canvas system uses HTML5 Canvas 2D API with performance optimizations:</p>
+            <ul>
+              <li>
+                <strong>Dynamic resolution:</strong> Canvas scales with device pixel ratio for sharp rendering
+              </li>
+              <li><strong>Responsive sizing:</strong> Canvas adapts to available screen space</li>
+              <li>
+                <strong>Batch rendering:</strong> Similar elements are drawn in groups to minimize state
+                changes
+              </li>
+              <li>
+                <strong>Cached calculations:</strong> Expensive computations (e.g., distance) are cached when
+                possible
+              </li>
+            </ul>
+
+            <h3>Entity System</h3>
+            <p>All simulation entities inherit from a base Entity class:</p>
+            <ul>
+              <li><strong>Entity:</strong> Base class with position, velocity, acceleration physics</li>
+              <li><strong>Fish:</strong> Extends Entity with neural network brain and sensory processing</li>
+              <li><strong>Shark:</strong> Extends Entity with hunting behavior and steering</li>
+            </ul>
+            <p>
+              This inheritance hierarchy allows code reuse while maintaining specialized behavior for each
+              entity type.
+            </p>
+
+            <h3>Manager Pattern</h3>
+            <p>The simulation uses dedicated managers for specific responsibilities:</p>
+            <ul>
+              <li><strong>UIManager:</strong> Handles DOM updates and user interface</li>
+              <li><strong>GraphManager:</strong> Manages brain visualization and statistics graphs</li>
+              <li><strong>StatisticsManager:</strong> Tracks generation and fitness data</li>
+              <li><strong>ParticleManager:</strong> Handles visual effects and particle systems</li>
+              <li><strong>InputManager:</strong> Processes user input and keyboard shortcuts</li>
+              <li><strong>AnimationManager:</strong> Controls the game loop and frame timing</li>
+              <li><strong>PerformanceMonitor:</strong> Tracks FPS and performance metrics</li>
+            </ul>
+            <p>This separation of concerns makes each component focused, testable, and maintainable.</p>
+          </div>
+
+          <div id="section-brain-system" class="hidden">
+            <h2>Brain System</h2>
+            <p>
+              The brain system handles neural network creation, serialization, and persistence. This allows
+              users to save, load, and compare evolved brains.
+            </p>
+
+            <h3>Brain Serialization</h3>
+            <p>Brain serialization converts neural network state to a storable format:</p>
+            <ol>
+              <li><strong>Extract architecture:</strong> Record input, hidden, and output neuron counts</li>
+              <li><strong>Extract weights:</strong> Convert weight arrays to JSON-compatible format</li>
+              <li>
+                <strong>Encode metadata:</strong> Include generation, fitness, and contextual information
+              </li>
+              <li><strong>JSON stringify:</strong> Convert to string for storage</li>
+            </ol>
+            <p>Deserialization reverses this process, reconstructing the neural network from saved data.</p>
+
+            <h3>Brain Library Implementation</h3>
+            <p>The Brain Library provides a complete management interface:</p>
+            <ul>
+              <li><strong>Storage:</strong> Uses localStorage for persistent brain storage</li>
+              <li><strong>Search:</strong> Filter brains by name and notes</li>
+              <li><strong>Sort:</strong> Order by date, name, generation, or fitness</li>
+              <li><strong>Comparison:</strong> Side-by-side comparison of two brains</li>
+              <li><strong>Actions:</strong> Duplicate, rename, delete, favorite, and load brains</li>
+            </ul>
+
+            <h3>Brain Metadata</h3>
+            <p>Each saved brain includes rich metadata for organization and analysis:</p>
+            <ul>
+              <li><strong>Identifiers:</strong> Unique ID, custom name, creation timestamp</li>
+              <li><strong>Performance:</strong> Generation, fitness score, survival time</li>
+              <li><strong>Configuration:</strong> Mutation rate, population size, sensory level</li>
+              <li><strong>User data:</strong> Notes, favorite status</li>
+            </ul>
+
+            <h3>Brain Statistics</h3>
+            <p>The system calculates detailed statistics for each brain:</p>
+            <ul>
+              <li><strong>Architecture:</strong> Neuron counts, total parameters</li>
+              <li><strong>Weight distribution:</strong> Average, min, max, positive/negative counts</li>
+              <li><strong>Comparison metrics:</strong> Differences between brains for analysis</li>
+            </ul>
+
+            <h3>Loading and Spawning</h3>
+            <p>Saved brains can be loaded into the simulation in two ways:</p>
+            <ul>
+              <li>
+                <strong>Load to Simulation:</strong> Replaces the current best fish's brain with the loaded
+                brain
+              </li>
+              <li>
+                <strong>Spawn Population:</strong> Creates a new population where all fish have the loaded
+                brain
+              </li>
+            </ul>
+            <p>This allows testing specific brains and comparing their performance directly.</p>
+          </div>
+
+          <div id="section-software-engineering" class="hidden">
+            <h2>Software Engineering</h2>
+            <p>
+              This simulation hopefully demonstrates some modern JavaScript software engineering techniques
+              and best practices.
+            </p>
+            <h3>ES6+ Language Features</h3>
+            <p>The code extensively uses modern JavaScript features:</p>
+            <ul>
+              <li><strong>Classes:</strong> ES6 class syntax for object-oriented programming</li>
+              <li><strong>Private fields:</strong> # prefix for true private class fields</li>
+              <li><strong>Arrow functions:</strong> Concise syntax and lexical this binding</li>
+              <li><strong>Destructuring:</strong> Extract values from objects and arrays</li>
+              <li><strong>Template literals:</strong> String interpolation for readable code</li>
+              <li><strong>Spread operator:</strong> Array/object manipulation and cloning</li>
+              <li><strong>Optional chaining:</strong> Safe property access with ?. operator</li>
+              <li><strong>Nullish coalescing:</strong> Default values with ?? operator</li>
+              <li><strong>Symbols:</strong> POOLED symbol for marking pooled objects</li>
+              <li><strong>Maps and Sets:</strong> Efficient data structures for node/connection tracking</li>
+              <li><strong>WeakMap:</strong> Used for private data storage where appropriate</li>
+            </ul>
+
+            <h3>Design Patterns</h3>
+            <p>The simulation implements several design patterns:</p>
+            <ul>
+              <li><strong>Singleton:</strong> SettingsManager provides global configuration access</li>
+              <li>
+                <strong>Observer:</strong> EventBus implements publish-subscribe for decoupled communication
+              </li>
+              <li>
+                <strong>Factory:</strong> Static factory methods (Entity.create, Fish.random, Vector.from)
+              </li>
+              <li><strong>Object Pool:</strong> Vector pooling to reduce garbage collection</li>
+              <li><strong>Strategy:</strong> Different sensory levels as interchangeable strategies</li>
+              <li><strong>Manager:</strong> Dedicated managers for specific subsystems</li>
+            </ul>
+
+            <h3>Event-Driven Architecture</h3>
+            <p>The EventBus enables decoupled component communication:</p>
+            <pre><code>// Emit events without knowing who listens
+eventBus.emit('simulation:start', data);
+
+// Subscribe to events without knowing who emits
+eventBus.on('simulation:start', (data) => {
+  // Handle event
+});</code></pre>
+            <p>
+              This pattern eliminates direct dependencies between components, making the system more flexible
+              and testable.
+            </p>
+
+            <h3>Separation of Concerns</h3>
+            <p>Each class has a single, well-defined responsibility:</p>
+            <ul>
+              <li><strong>NeuralNetwork:</strong> Only handles network computation and weights</li>
+              <li><strong>Entity:</strong> Only handles physics and movement</li>
+              <li><strong>Fish:</strong> Only handles fish-specific behavior and sensing</li>
+              <li><strong>Shark:</strong> Only handles hunting behavior</li>
+              <li><strong>Managers:</strong> Each handles one specific subsystem</li>
+            </ul>
+            <p>This separation makes the code easier to understand, test, and modify.</p>
+
+            <h3>JSDoc Documentation</h3>
+            <p>Comprehensive JSDoc comments document the API:</p>
+            <pre><code>/**
+ * Calculates the Euclidean magnitude of the vector.
+ * Uses cached value when available for performance.
+ * @returns {number} Magnitude of the vector
+ */
+magnitude() {
+  if (this.#cachedMag !== null) return this.#cachedMag;
+  this.#cachedMag = Math.hypot(this.#x, this.#y, this.#z);
+  return this.#cachedMag;
+}</code></pre>
+            <p>This documentation enables IDE autocomplete and generates API documentation automatically.</p>
+
+            <h3>Error Handling and Robustness</h3>
+            <p>The code includes defensive programming practices:</p>
+            <ul>
+              <li><strong>Null checks:</strong> Optional chaining for safe property access</li>
+              <li><strong>Default values:</strong> Nullish coalescing for fallback values</li>
+              <li><strong>Type checking:</strong> Runtime type validation where critical</li>
+              <li><strong>Boundary validation:</strong> Constrain functions prevent invalid states</li>
+              <li><strong>Graceful degradation:</strong> Features fail safely when unavailable</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SETTINGS PAGE -->
+    <main id="page-settings" class="page" role="main" aria-label="Settings page">
+      <div class="settings-grid">
+        <section class="settings-section" aria-labelledby="simulation-settings-title">
+          <h3 id="simulation-settings-title">Simulation Settings</h3>
+          <div class="settings-row">
+            <div class="settings-label">
+              <h4>Population Size</h4>
+              <p>Applies at the next generation or restart</p>
+            </div>
+            <div class="settings-control">
+              <input
+                type="range"
+                id="setting-population"
+                min="10"
+                max="200"
+                value="50"
+                aria-label="Population size: 50"
+              />
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">
+              <h4>Mutation Rate</h4>
+              <p>Probability of weight mutation</p>
+            </div>
+            <div class="settings-control">
+              <input
+                type="range"
+                id="setting-mutation"
+                min="1"
+                max="50"
+                value="12"
+                aria-label="Mutation rate: 12 percent"
+              />
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">
+              <h4>Sensory level</h4>
+              <p>Applies immediately</p>
+            </div>
+            <div class="settings-control">
+              <input
+                type="range"
+                id="setting-senses"
+                min="1"
+                max="5"
+                value="5"
+                aria-label="Sensory level: 5"
+              />
+            </div>
+          </div>
+        </section>
+        <section class="settings-section" aria-labelledby="display-settings-title">
+          <h3 id="display-settings-title">Display Settings</h3>
+          <div class="settings-row">
+            <div class="settings-label">
+              <h4>Show Brain Visualization</h4>
+              <p>Display neural network in real-time</p>
+            </div>
+            <div class="settings-control">
+              <input type="checkbox" id="setting-brain-viz" checked aria-label="Show brain visualization" />
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">
+              <h4>Show Fitness Graphs</h4>
+              <p>Display generation statistics</p>
+            </div>
+            <div class="settings-control">
+              <input type="checkbox" id="setting-fitness-graphs" checked aria-label="Show fitness graphs" />
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">
+              <h4>Show Particle Effects</h4>
+              <p>Enable visual feedback effects</p>
+            </div>
+            <div class="settings-control">
+              <input type="checkbox" id="setting-particles" checked aria-label="Show particle effects" />
+            </div>
+          </div>
+        </section>
+        <section class="settings-section" aria-labelledby="performance-settings-title">
+          <h3 id="performance-settings-title">Performance</h3>
+          <div class="settings-row">
+            <div class="settings-label">
+              <h4>Target FPS</h4>
+              <p>Maximum frames per second</p>
+            </div>
+            <div class="settings-control">
+              <select aria-label="Target frames per second">
+                <option>30</option>
+                <option selected>60</option>
+                <option>120</option>
+                <option>Unlimited</option>
+              </select>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- MODAL DIALOGS -->
+    <div id="modal-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-dialog">
+        <h3 id="modal-title">Modal Title</h3>
+        <div id="modal-content">Modal content goes here</div>
+        <div class="modal-buttons">
+          <button id="modal-close" class="secondary-button" aria-label="Close modal">Close</button>
+          <button id="modal-cancel" class="secondary-button" aria-label="Cancel action">Cancel</button>
+          <button id="modal-confirm" class="primary-button" aria-label="Confirm action">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULLSCREEN RECOMMENDATION OVERLAY -->
+    <script type="module" src="simulation.js"></script>
+  </body>
+</html>

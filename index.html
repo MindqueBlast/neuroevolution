@@ -7,22 +7,29 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 10Q16 -3 30 10M2 18Q16 5 30 18M2 26Q16 13 30 26' fill='none' stroke='%2334c7b0' stroke-width='4'/%3E%3C/svg%3E"
     />
-    <title>Neuroevolution Simulator | Evolution Lab</title>
+    <title>Neuroevolution · Interactive evolution lab</title>
     <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="experience.css" />
+    <meta
+      name="description"
+      content="Evolve fish brains in a live predator-prey simulation. Inspect neural networks and compare generations."
+    />
+    <link rel="stylesheet" href="pages.css" />
   </head>
 
   <body>
     <!-- Navigation -->
     <nav class="nav" role="navigation" aria-label="Main navigation">
-      <div class="nav-brand">
+      <a class="nav-brand" href="#home">
         <svg viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
           <path d="M3 16Q17 -4 35 13 M3 24Q17 4 35 21 M9 27Q20 15 32 29" /></svg
         >Neuroevolution
-      </div>
+      </a>
       <button
         class="nav-menu-toggle"
         id="nav-menu-toggle"
+        aria-controls="site-links"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
       >
@@ -30,8 +37,9 @@
         <span></span>
         <span></span>
       </button>
-      <div class="nav-links" role="menubar">
-        <button class="nav-link" data-page="simulation" role="menuitem" aria-label="Go to Simulation page">
+      <div class="nav-links" id="site-links">
+        <button class="nav-link" data-page="home">Home</button>
+        <button class="nav-link" data-page="simulation" aria-label="Go to Simulation page">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -46,12 +54,7 @@
           </svg>
           Simulation
         </button>
-        <button
-          class="nav-link"
-          data-page="brain-library"
-          role="menuitem"
-          aria-label="Go to Brain Library page"
-        >
+        <button class="nav-link" data-page="brain-library" aria-label="Go to Brain Library page">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -71,7 +74,7 @@
           </svg>
           Brain Library
         </button>
-        <button class="nav-link" data-page="learn" role="menuitem" aria-label="Go to Learn page">
+        <button class="nav-link" data-page="learn" aria-label="Go to Learn page">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -87,7 +90,7 @@
           </svg>
           Learn
         </button>
-        <button class="nav-link" data-page="settings" role="menuitem" aria-label="Go to Settings page">
+        <button class="nav-link" data-page="settings" aria-label="Go to Settings page">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -106,13 +109,97 @@
           Settings
         </button>
       </div>
+      <a class="git" href="https://github.com/MindqueBlast/neuroevolution" aria-label="GitHub repository"
+        ><svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56v-2.23c-3.25.7-3.94-1.38-3.94-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.26 3.4.96.1-.75.4-1.26.74-1.55-2.59-.3-5.32-1.3-5.32-5.79 0-1.28.46-2.32 1.2-3.14-.12-.3-.52-1.49.12-3.1 0 0 .98-.32 3.2 1.19a11.2 11.2 0 0 1 5.83 0c2.22-1.5 3.2-1.2 3.2-1.2.64 1.62.24 2.8.12 3.11.75.82 1.2 1.86 1.2 3.14 0 4.5-2.73 5.49-5.33 5.78.42.36.8 1.07.8 2.16v3.28c0 .32.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"
+          /></svg
+        ><span>GitHub</span></a
+      >
     </nav>
 
-    <main id="page-simulation" class="page active">
+    <main id="page-home" class="page active">
+      <section class="hero-lab">
+        <div class="atmosphere"></div>
+        <div class="model">
+          <canvas
+            id="cortex"
+            aria-label="Interactive 3D particle brain. Drag or use the arrow keys to rotate."
+            tabindex="0"
+          ></canvas>
+          <div class="model-controls">
+            <button id="motion" aria-label="Pause brain animation"></button><span>Drag to rotate</span>
+          </div>
+        </div>
+        <div class="intro-copy">
+          <div class="eyeline"><span></span> An interactive simulation</div>
+          <h1>Neuro<em>evolution</em></h1>
+          <p>
+            Can a school of fish evolve to outsmart a shark? Watch their neural networks change, generation by
+            generation.
+          </p>
+          <div class="enter">
+            <a href="#simulation" class="launch"
+              >Launch simulation <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg></a
+            ><a class="read" href="#story">The story <span>↓</span></a>
+          </div>
+        </div>
+        <div class="author">
+          <span>Built by <a href="https://aadityasahu.vercel.app/">Aaditya Sahu ↗</a></span
+          ><a href="https://aadityasahu.vercel.app/">See more of me ↗</a>
+        </div>
+      </section>
+      <section class="story" id="story">
+        <header>
+          <div class="eyeline"><span></span> Behind the project</div>
+          <h2>It started with<br />a <em>Reel.</em></h2>
+          <a
+            class="source"
+            href="https://www.khanacademy.org/computer-programming/neuroevolution-simulator-tco-2026/6620684060311552"
+            >Original Khan Academy program ↗</a
+          >
+        </header>
+        <div>
+          <p>
+            I came across an animation on Instagram Reels and wondered if I could build the neural networks
+            behind it. Could I get the fish to learn how to escape if I never told them which way to turn?
+          </p>
+          <p>
+            I started in ProcessingJS on Khan Academy. As the project grew, I rebuilt it as a webpage so I
+            could use modern JavaScript and put the science next to the simulation. I finished TCO 2026 with
+            this solo project. It’s still my favorite thing I’ve built on Khan Academy.
+          </p>
+          <p>
+            Try taking away a sense. Start with fish that can only tell how far away the shark is. Then let
+            them sense its direction. Watch their paths and compare the fitness charts to see what changed.
+          </p>
+          <div class="author">
+            <span>By <a href="https://aadityasahu.vercel.app/">Aaditya Sahu ↗</a></span
+            ><a href="https://aadityasahu.vercel.app/">See more of me ↗</a>
+          </div>
+        </div>
+      </section>
+      <section class="story license">
+        <header>
+          <div class="eyeline"><span></span> Open source</div>
+          <h2>MIT License</h2>
+        </header>
+        <div>
+          <p>
+            You can use, change, share, and even sell this code. Keep the copyright and license notice with
+            copies or substantial portions of the software. The authors provide it as is, without a warranty.
+          </p>
+          <a class="source" href="https://github.com/MindqueBlast/neuroevolution/blob/main/LICENSE"
+            >Read the license ↗</a
+          ><a class="source" href="https://github.com/MindqueBlast/neuroevolution">View on GitHub ↗</a>
+        </div>
+      </section>
+    </main>
+    <main id="page-simulation" class="page">
       <header class="lab-head">
         <div>
           <h1>Evolution lab</h1>
-          <p>Watch a population of fish evolve to evade a shark.</p>
+          <p>Select a fish to see how its neural network steers it.</p>
         </div>
         <div class="actions">
           <button id="csv" title="Download generation data">
@@ -228,7 +315,10 @@
     <!-- BRAIN LIBRARY PAGE -->
     <main id="page-brain-library" class="page" role="main" aria-label="Brain Library page">
       <header class="brain-library-nav">
-        <h1>Brain Library</h1>
+        <div>
+          <h1>Brain Library</h1>
+          <p class="guide">Compare saved networks or use one to start a new population.</p>
+        </div>
         <div class="nav-actions">
           <button id="btn-save-current" class="nav-button">Save Current Brain</button>
           <button id="btn-save-champion" class="nav-button">Save Champion</button>
@@ -244,9 +334,11 @@
 
     <!-- LEARN PAGE -->
     <main id="page-learn" class="page" role="main" aria-label="Learn page">
+      <h1>Learn</h1>
+      <p class="guide">Follow a fish from its first decision to its offspring.</p>
       <div class="learn-grid">
         <aside class="learn-sidebar">
-          <nav class="learn-nav" role="navigation" aria-label="Learn topics">
+          <nav class="learn-nav" aria-label="Learn topics">
             <a class="learn-nav-item active" data-section="neural-networks" role="button" aria-current="true"
               >Neural Networks</a
             >
@@ -264,6 +356,10 @@
         <div class="learn-content" role="region" aria-live="polite">
           <div id="section-neural-networks">
             <h2>Neural Networks</h2>
+            <p class="try-it">
+              Pause the lab and select a fish. Its nine inputs feed eight hidden neurons. The two outputs tell
+              the fish how to steer horizontally and vertically. <a href="#simulation">Inspect a fish →</a>
+            </p>
             <p>
               A neural network is a computational model inspired by the biological neural networks in animal
               brains. It consists of layers of interconnected nodes (neurons) that process information using
@@ -354,6 +450,10 @@
 
           <div id="section-genetic-algorithms" class="hidden">
             <h2>Genetic Algorithms</h2>
+            <p class="try-it">
+              Try two runs with different mutation rates. Export each run before restarting, then compare the
+              average scores for the same generation. <a href="#settings">Set a mutation rate →</a>
+            </p>
             <p>
               Genetic algorithms are optimization algorithms inspired by natural selection. They work by
               maintaining a population of candidate solutions and evolving them over generations through
@@ -428,6 +528,10 @@
 
           <div id="section-neuroevolution" class="hidden">
             <h2>Neuroevolution</h2>
+            <p class="try-it">
+              Breed a population from a saved brain and watch how quickly their paths diverge.
+              <a href="#brain-library">Visit the Brain Library →</a>
+            </p>
             <p>
               Neuroevolution combines neural networks with genetic algorithms. Instead of using
               backpropagation to train networks, we evolve them through natural selection. This approach is
@@ -746,12 +850,14 @@ magnitude() {
 
     <!-- SETTINGS PAGE -->
     <main id="page-settings" class="page" role="main" aria-label="Settings page">
+      <h1>Settings</h1>
+      <p class="guide">Adjust the population, senses and display for this session.</p>
       <div class="settings-grid">
         <section class="settings-section" aria-labelledby="simulation-settings-title">
           <h3 id="simulation-settings-title">Simulation Settings</h3>
           <div class="settings-row">
             <div class="settings-label">
-              <h4>Population Size</h4>
+              <h4><label for="setting-population">Population Size</label></h4>
               <p>Applies at the next generation or restart</p>
             </div>
             <div class="settings-control">
@@ -767,7 +873,7 @@ magnitude() {
           </div>
           <div class="settings-row">
             <div class="settings-label">
-              <h4>Mutation Rate</h4>
+              <h4><label for="setting-mutation">Mutation Rate</label></h4>
               <p>Probability of weight mutation</p>
             </div>
             <div class="settings-control">
@@ -783,7 +889,7 @@ magnitude() {
           </div>
           <div class="settings-row">
             <div class="settings-label">
-              <h4>Sensory level</h4>
+              <h4><label for="setting-senses">Sensory level</label></h4>
               <p>Applies immediately</p>
             </div>
             <div class="settings-control">
@@ -802,7 +908,7 @@ magnitude() {
           <h3 id="display-settings-title">Display Settings</h3>
           <div class="settings-row">
             <div class="settings-label">
-              <h4>Show Brain Visualization</h4>
+              <h4><label for="setting-brain-viz">Show Brain Visualization</label></h4>
               <p>Display neural network in real-time</p>
             </div>
             <div class="settings-control">
@@ -811,7 +917,7 @@ magnitude() {
           </div>
           <div class="settings-row">
             <div class="settings-label">
-              <h4>Show Fitness Graphs</h4>
+              <h4><label for="setting-fitness-graphs">Show Fitness Graphs</label></h4>
               <p>Display generation statistics</p>
             </div>
             <div class="settings-control">
@@ -820,7 +926,7 @@ magnitude() {
           </div>
           <div class="settings-row">
             <div class="settings-label">
-              <h4>Show Particle Effects</h4>
+              <h4><label for="setting-particles">Show Particle Effects</label></h4>
               <p>Enable visual feedback effects</p>
             </div>
             <div class="settings-control">
@@ -829,11 +935,11 @@ magnitude() {
           </div>
         </section>
         <section class="settings-section" aria-labelledby="performance-settings-title">
-          <h3 id="performance-settings-title">Performance</h3>
+          <h3 id="performance-settings-title">Rendering</h3>
           <div class="settings-row">
             <div class="settings-label">
               <h4>Target FPS</h4>
-              <p>Maximum frames per second</p>
+              <p>Limit drawing speed while physics runs at the same rate.</p>
             </div>
             <div class="settings-control">
               <select aria-label="Target frames per second">
@@ -862,6 +968,10 @@ magnitude() {
     </div>
 
     <!-- FULLSCREEN RECOMMENDATION OVERLAY -->
+    <div class="signature">
+      <span>Built by <a href="https://aadityasahu.vercel.app/">Aaditya Sahu ↗</a></span
+      ><a href="https://aadityasahu.vercel.app/">See more of me ↗</a>
+    </div>
     <script type="module" src="simulation.js"></script>
   </body>
 </html>

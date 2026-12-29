@@ -213,6 +213,20 @@ export function createLab({
     const row = summary();
     if (!force) samples.push(row);
     if (samples.length > 180) samples.shift();
+    const generation = $('gen');
+    if (
+      generation.textContent &&
+      Number(generation.textContent) !== row.generation &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      generation.animate(
+        [
+          { opacity: 0.4, transform: 'translateY(5px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ],
+        { duration: 230, easing: 'cubic-bezier(.2,.75,.2,1)' },
+      );
+    }
     $('gen').textContent = row.generation;
     $('alive').innerHTML = sim.fishes.filter((f) => !f.isDead).length + '<small> / ' + row.size + '</small>';
     $('record').textContent = Math.max(row.best, sim.bestHistoricalScore).toLocaleString('en-US');

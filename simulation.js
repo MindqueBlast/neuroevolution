@@ -1,3 +1,4 @@
+import { setupExperience } from './experience.js';
 import { createLab } from './lab.js';
 (() => {
   // Page Navigation
@@ -89,12 +90,7 @@ import { createLab } from './lab.js';
   function checkNavWidth() {
     if (!navMenuToggle || !navLinks) return;
 
-    const nav = document.querySelector('.nav');
-    const brandWidth = document.querySelector('.nav-brand').offsetWidth;
-    const availableWidth = nav.offsetWidth - brandWidth - 100;
-    const linksWidth = navLinks.scrollWidth;
-
-    if (linksWidth > availableWidth || window.innerWidth < 900) {
+    if (window.innerWidth < 1020) {
       navMenuToggle.style.display = 'block';
       if (!navLinks.classList.contains('mobile')) {
         navLinks.classList.add('hidden');
@@ -111,16 +107,37 @@ import { createLab } from './lab.js';
 
   // Learn page navigation
   document.querySelectorAll('.learn-nav-item').forEach((item) => {
+    item.tabIndex = 0;
+    item.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        item.click();
+      }
+    };
     item.addEventListener('click', () => {
       // Update nav items
       document.querySelectorAll('.learn-nav-item').forEach((i) => i.classList.remove('active'));
       item.classList.add('active');
+      document
+        .querySelectorAll('.learn-nav-item')
+        .forEach((i) => i.setAttribute('aria-current', String(i === item)));
       // Show corresponding section
       document.querySelectorAll('.learn-content > div').forEach((section) => {
         section.classList.add('hidden');
       });
       const targetSection = document.getElementById('section-' + item.dataset.section);
-      if (targetSection) targetSection.classList.remove('hidden');
+      if (targetSection) {
+        targetSection.classList.remove('hidden');
+        window.scrollTo(0, 0);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !item.matches(':focus-visible'))
+          targetSection.animate(
+            [
+              { opacity: 0.35, transform: 'translateY(5px)' },
+              { opacity: 1, transform: 'translateY(0)' },
+            ],
+            { duration: 210, easing: 'cubic-bezier(.18,.8,.24,1)' },
+          );
+      }
     });
   });
 
@@ -1450,7 +1467,6 @@ import { createLab } from './lab.js';
       const currentTime = performance.now();
       const deltaTime = currentTime - this.#lastFrameTime;
       this.#lastFrameTime = currentTime;
-
       if (!this.#isPaused) {
         this.#accumulatedTime += Math.min(deltaTime, 100) * this.#speed;
 
@@ -4079,7 +4095,7 @@ import { createLab } from './lab.js';
      * @param {string} query - Search query
      */
     setSearchQuery(query) {
-      this.#searchQuery = query.toLowerCase();
+      this.#searchQuery = query;
       this.#applyFilters();
       this.render();
     }
@@ -4107,8 +4123,8 @@ import { createLab } from './lab.js';
       this.#filteredBrains = this.#brains.filter((brain) => {
         const metadata = brain.metadata;
         return (
-          metadata.name.toLowerCase().includes(this.#searchQuery) ||
-          metadata.notes?.toLowerCase().includes(this.#searchQuery)
+          metadata.name.toLowerCase().includes(this.#searchQuery.toLowerCase()) ||
+          metadata.notes?.toLowerCase().includes(this.#searchQuery.toLowerCase())
         );
       });
 
@@ -4193,7 +4209,7 @@ import { createLab } from './lab.js';
     #renderHeader() {
       return `
 		<div class="brain-library-header">
-			<h2>Brain Library</h2>
+			
 			<p class="brain-count">${this.#filteredBrains.length} brain${this.#filteredBrains.length !== 1 ? 's' : ''} saved</p>
 		</div>
 	`;
@@ -4207,16 +4223,16 @@ import { createLab } from './lab.js';
       return `
 		<div class="brain-library-controls">
 			<div class="search-box">
-				<input type="text" id="brain-search" placeholder="Search brains..." value="${this.#searchQuery}">
+				<input type="text" id="brain-search" placeholder="Search brains..." aria-label="Search brains" value="${escapeText(this.#searchQuery)}">
 			</div>
 			<div class="sort-controls">
-				<select id="brain-sort">
+				<select id="brain-sort" aria-label="Sort saved brains by">
 					<option value="dateCreated" ${this.#sortBy === 'dateCreated' ? 'selected' : ''}>Date Saved</option>
 					<option value="name" ${this.#sortBy === 'name' ? 'selected' : ''}>Name</option>
 					<option value="generation" ${this.#sortBy === 'generation' ? 'selected' : ''}>Generation</option>
 					<option value="fitnessScore" ${this.#sortBy === 'fitnessScore' ? 'selected' : ''}>Fitness Score</option>
 				</select>
-				<button id="sort-order" class="icon-button">${this.#sortOrder === 'asc' ? '↑' : '↓'}</button>
+				<button id="sort-order" aria-label="Reverse sort order" class="icon-button">${this.#sortOrder === 'asc' ? '↑' : '↓'}</button>
 			</div>
 		</div>
 	`;
@@ -4232,7 +4248,9 @@ import { createLab } from './lab.js';
       }
 
       if (this.#filteredBrains.length === 0) {
-        return '<div class="empty-state">No saved brains found</div>';
+        return this.#brains.length
+          ? '<div class="empty-state">No brains match your search.</div>'
+          : '<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 10L40 17 11 50 40 43 11 10M11 30L40 17 69 30 40 43 11 30M11 30H69"/><g fill="#0a2130"><circle cx="11" cy="10" r="5"/><circle cx="11" cy="30" r="5"/><circle cx="11" cy="50" r="5"/><circle cx="40" cy="17" r="5"/><circle cx="40" cy="43" r="5"/><circle cx="69" cy="30" r="5"/></g></svg></div><h2>Save your first brain</h2><p>Pick a fish in the simulation and choose Save brain. Come back here to compare its network with later generations.</p><a class="launch" href="#simulation">Open simulation →</a></div>';
       }
 
       return `
@@ -4449,9 +4467,16 @@ import { createLab } from './lab.js';
   const brainLibrary = new BrainLibrary(brainManager);
 
   // Create animation manager with update callback
+  // Cap drawing only. A slower display must preserve the fixed physics step.
+  const frameLimit = document.querySelector('#page-settings select');
+  let lastDraw = -Infinity;
   const animationManager = new AnimationManager((render) => {
     if (!document.getElementById('page-simulation').classList.contains('active')) return;
+    const now = performance.now();
+    const interval = 1000 / (Number(frameLimit.value) || Infinity);
+    render = render && now - lastDraw >= interval - 1;
     if (render) {
+      lastDraw = now;
       ctx.clearRect(0, 0, width, height);
       lab.paint();
     }
@@ -4651,27 +4676,21 @@ import { createLab } from './lab.js';
     });
   }
 
-  // Search and sort controls
-  const brainSearch = document.getElementById('brain-search');
-  if (brainSearch) {
-    brainSearch.addEventListener('input', (e) => {
-      brainLibrary.setSearchQuery(e.target.value);
-    });
-  }
-
-  const brainSort = document.getElementById('brain-sort');
-  if (brainSort) {
-    brainSort.addEventListener('change', (e) => {
-      brainLibrary.setSortBy(e.target.value);
-    });
-  }
-
-  const sortOrder = document.getElementById('sort-order');
-  if (sortOrder) {
-    sortOrder.addEventListener('click', () => {
-      brainLibrary.setSortBy(brainLibrary.sortBy);
-    });
-  }
+  // Controls are recreated when the brain library is filtered or sorted.
+  brainLibraryContainer.addEventListener('input', (e) => {
+    if (e.target.id !== 'brain-search') return;
+    const caret = e.target.selectionStart;
+    brainLibrary.setSearchQuery(e.target.value);
+    const input = document.getElementById('brain-search');
+    input.focus();
+    input.setSelectionRange(caret, caret);
+  });
+  brainLibraryContainer.addEventListener('change', (e) => {
+    if (e.target.id === 'brain-sort') brainLibrary.setSortBy(e.target.value);
+  });
+  brainLibraryContainer.addEventListener('click', (e) => {
+    if (e.target.closest('#sort-order')) brainLibrary.setSortBy(brainLibrary.sortBy);
+  });
 
   // Attach listeners immediately
   attachSaveButtonListeners();
@@ -4843,7 +4862,11 @@ import { createLab } from './lab.js';
     }
 
     if (!fish) {
-      showModal('No Fish Available', '<p>No fish available to save. Start the simulation first.</p>', null);
+      showModal(
+        'Start a run first',
+        '<p>Launch the simulation and then select a fish to save its brain.</p>',
+        null,
+      );
       return;
     }
 
@@ -5031,7 +5054,7 @@ import { createLab } from './lab.js';
     BrainMetadata,
     showSaveDialog,
   });
-  window.navigateTo('simulation');
+  setupExperience();
   simulation.start();
 
   // Start the animation loop
